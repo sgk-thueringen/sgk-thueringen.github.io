@@ -1,6 +1,7 @@
 {
   "bewerbungsschluss": "2026-11-10",
   "verleihung": "2026-11-20",
+  "nachbericht": { "text": "Nachbericht auf Instagram", "url": "https://www.instagram.com/p/DgNbEzSNcj5/" },
   "gruppenbild": {
     "bild": "/assets/jet-foerderpreis/preistraeger/jet-preistraeger-gruppenbild-2026.webp",
     "breite": 1200,
@@ -31,12 +32,14 @@
     {
       "platz": 4,
       "name": "Jugendwerk Suhl",
+      "link": { "text": "Beitrag auf Instagram", "url": "https://www.instagram.com/p/DgSEacbooNw/" },
       "ort": "Suhl",
-      "text": "Herzlichen Glückwunsch ans Jugendwerk Suhl – auch ohne Platz auf dem Treppchen hat die Bewerbung beim JET-Jugendpreis 2026 die Jury überzeugt! Der 2024 gegründete, vollständig von Jugendlichen zwischen 11 und 29 Jahren selbst organisierte Jugendverband der AWO Suhl hat seitdem über 30 aktive Mitglieder gewonnen und mehr als 16 eigene Veranstaltungen auf die Beine gestellt – von Freizeitangeboten bis zu internationalen Jugendbegegnungen.\n\nMit einem eigenen Büro in der Suhler Innenstadt und der Auszeichnung der Thüringer Ehrenamtsstiftung 2026 zeigt das Jugendwerk, wie viel junge Menschen in kurzer Zeit auf die Beine stellen können, wenn man ihnen Raum dafür gibt."
+      "text": "Herzlichen Glückwunsch ans Jugendwerk Suhl – auch ohne Platz auf dem Treppchen hat die Bewerbung beim JET-Jugendpreis 2026 die Jury überzeugt! Der 2024 gegründete, vollständig von Jugendlichen zwischen 11 und 29 Jahren selbst organisierte Jugendverband der AWO Suhl ist seitdem von fünf Jugendlichen zu über 30 Engagierten gewachsen und hat mehr als 16 eigene Veranstaltungen auf die Beine gestellt – von Freizeitangeboten bis zu internationalen Jugendbegegnungen.\n\nMit einem eigenen Büro in der Suhler Innenstadt und der Auszeichnung der Thüringer Ehrenamtsstiftung 2026 zeigt das Jugendwerk, wie viel junge Menschen in kurzer Zeit auf die Beine stellen können, wenn man ihnen Raum dafür gibt."
     },
     {
       "platz": 4,
       "name": "Jugendforum Saalfeld-Rudolstadt",
+      "link": { "text": "Beitrag auf Instagram", "url": "https://www.instagram.com/p/DgSkUrIIPu1/" },
       "ort": "Saalfeld-Rudolstadt",
       "text": "Herzlichen Glückwunsch ans Jugendforum Saalfeld-Rudolstadt – auch ohne Platz auf dem Treppchen hat die Bewerbung beim JET-Jugendpreis 2026 die Jury überzeugt! Das Jugendforum besteht seit 2016, feiert 2026 sein 10-jähriges Jubiläum und zählt mit 50 aktiven Mitgliedern zu den größten Jugendforen Deutschlands.\n\nEs vergibt jährlich bis zu 10.000 Euro an Projektideen anderer junger Menschen im Landkreis und setzt sich seit vier Jahren für einen Sitz im Jugendhilfeausschuss ein."
     }

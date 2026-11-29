@@ -20,7 +20,9 @@
 
    Felder je Preisträger: platz (1–3), name, ort, kurztext, text (ausführlich;
    Absätze durch Leerzeile getrennt), bild (lokaler Pfad unter /assets/,
-   optional), bildAlt, bildrechte. Zusätzlich optional "gruppenbild" (neben
+   optional), bildAlt, bildrechte, link ({ text, url }, nur https, Textlink unter
+   dem Eintrag). Auf oberster Ebene optional "nachbericht" ({ text, url }) am Ende
+   des Abschnitts. Zusätzlich optional "gruppenbild" (neben
    "preistraeger"): bild, breite, hoehe, bildAlt, bildunterschrift, bildrechte;
    steht vor den Karten. Texte werden per textContent eingesetzt
    (kein innerHTML), Bilder nur von der eigenen Domain. */
@@ -90,6 +92,18 @@
 
   function lokalesBild(pfad) {
     return typeof pfad === "string" && /^\/assets\/[A-Za-z0-9_\-\/\.]+$/.test(pfad) && pfad.indexOf("..") < 0;
+  }
+
+  // Externer Textlink aus { text, url } (nur https), neuer Tab; sonst null.
+  function textLink(l) {
+    if (!l || typeof l.url !== "string" || !/^https:\/\//.test(l.url) || typeof l.text !== "string" || l.text.trim() === "") return null;
+    var p = el("p", "beitrag-quelle");
+    var a = el("a", null, l.text);
+    a.href = l.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    p.appendChild(a);
+    return p;
   }
 
   function el(tag, klasse, text) {
@@ -167,8 +181,12 @@
         text.split(/\n\s*\n/).forEach(function (absatz) {
           if (absatz.trim() !== "") art.appendChild(el("p", null, absatz.trim()));
         });
+        var beitragLink = textLink(e.link);
+        if (beitragLink) art.appendChild(beitragLink);
         sec.appendChild(art);
       });
+      var nachbericht = textLink(j.nachbericht);
+      if (nachbericht) sec.appendChild(nachbericht);
       if (location.hash !== "#preistraeger") { sec.hidden = false; return; }
       // Aufruf mit Anker (z. B. Fokus-Kachel): Der Abschnitt ist beim Laden noch
       // versteckt, der Sprung wird nachgeholt. Damit der Browser das nicht als

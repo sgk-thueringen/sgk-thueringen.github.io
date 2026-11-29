@@ -5,8 +5,8 @@
    Optionale Felder je Eintrag (data/aktuelles.json, data/fokus.json):
      ende        "JJJJ-MM-TT" — letzter Tag, an dem der Handlungsaufruf gilt
      cta         { "text": "…", "url": "…" } — Knopf bis einschließlich "ende"
-     rueckblick  { "text": "…", "url": "…" } — ab dem Tag danach als Link
-                 "Rückblick lesen" (das Feld "text" wird nicht angezeigt)
+     rueckblick  { "text": "…", "url": "…" } — ab dem Tag danach als Link mit
+                 der Beschriftung "text", ohne "text" als "Rückblick lesen"
    Ab dem Tag nach "ende" steht "Rückblick" vor dem Titel; ohne
    rueckblick.url entfällt der Knopf ersatzlos. "Heute" gilt in der Zeitzone
    Europe/Berlin, unabhängig vom Gerät. Muss vor aktuelles.js und fokus.js
@@ -37,7 +37,7 @@
     var a = document.createElement("a");
     if (klasse) a.className = klasse;
     a.href = url;
-    if (url.charAt(0) !== "/") { a.target = "_blank"; a.rel = "noopener"; }
+    if (url.charAt(0) !== "/") { a.target = "_blank"; a.rel = "noopener noreferrer"; }
     a.textContent = text;
     return a;
   }
@@ -58,11 +58,11 @@
       p.textContent = "Rückblick";
       return p;
     },
-    // Link "Rückblick lesen" oder null.
+    // Link zum Rückblick (rueckblick.text, sonst "Rückblick lesen") oder null.
     rueckblickLink: function (b, klasse) {
       var r = b && b.rueckblick;
       if (!r || !sicher(r.url)) return null;
-      return absatz(klasse + (klasse === "beitrag-quelle" ? "" : " beitrag-quelle"), link(r.url, "Rückblick lesen"));
+      return absatz(klasse + (klasse === "beitrag-quelle" ? "" : " beitrag-quelle"), link(r.url, typeof r.text === "string" && r.text.trim() !== "" ? r.text : "Rückblick lesen"));
     },
     // Knopf aus "cta" oder null.
     knopf: function (b) {
