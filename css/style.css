@@ -678,6 +678,15 @@ section { padding-block: clamp(2rem, 5vw, 3.5rem); }
 /* CTA-Button */
 .btn { display: inline-block; background: var(--rot); color: #fff; text-decoration: none; padding: .7rem 1.2rem; border-radius: .4rem; font-weight: 600; }
 .btn:hover { background: var(--rot-dunkel); }
+/* Sekundärknopf (Outline): Zusatzaktion bzw. externer Link, zusammen mit .btn verwenden (class="btn btn-sekundaer").
+   Weiß auf Rot und Rot auf Weiß je 4,9:1. Das Innenabstand-Maß gleicht den 2-px-Rand aus (gleiche Größe wie .btn). */
+.btn.btn-sekundaer { min-height: 44px; padding: calc(.7rem - 2px) calc(1.2rem - 2px); background: var(--weiss); color: var(--rot); border: 2px solid var(--rot); text-align: center; overflow-wrap: break-word; }
+.btn.btn-sekundaer:hover, .btn.btn-sekundaer:focus-visible { background: var(--rot); color: var(--weiss); }
+@media (max-width: 30rem) { .btn.btn-sekundaer { display: block; width: 100%; } }
+/* Pfeil mit geschütztem Leerzeichen: er rutscht beim Umbruch nie allein in die nächste Zeile */
+.beitrag-quelle a.btn-sekundaer::after { content: "\00a0→"; content: "\00a0→" / ""; }
+/* Abschluss-Knopf unter den JET-Preisträgern: deutlich vom Knopf des letzten Eintrags abgesetzt */
+.jet-nachbericht { margin-top: 2rem; }
 
 /* ---- Termin-Banner (Startseite, nach dem Hero) ----
    data/aktuelles.json, gerendert von js/aktuelles.js (renderTerminBanner()).

@@ -107,8 +107,6 @@
 
 .absenden { margin-top: 1.5rem; display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; }
 .absenden-hinweis { margin: 0; color: var(--grau); font-size: .95rem; max-width: 40ch; }
-.btn-sekundaer { background: var(--weiss); color: var(--rot); border: 2px solid var(--rot); }
-.btn-sekundaer:hover { background: var(--off-white); }
 .kopiert { margin: 0; color: var(--ink); font-weight: 600; }
 
 /* Kategorien-Übersicht */
