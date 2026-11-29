@@ -521,6 +521,9 @@ section { padding-block: clamp(2rem, 5vw, 3.5rem); }
    Zeilenumbruch stehen zu bleiben. */
 .masthead__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: .9rem; }
 .masthead__logo { order: 1; display: inline-flex; align-items: center; }
+/* Die Wortmarke (SVG) hat links 20,94 von 131,82 Einheiten Leerraum: bei 42px Höhe 6,67px. Negativer Außenabstand bringt
+   den ersten Buchstaben auf dieselbe linke Kante wie Menü und Überschriften; das Logo selbst bleibt unverändert. */
+.masthead__logo { margin-left: -6.67px; }
 .masthead__logo img { height: 42px; width: auto; }
 
 /* CTA "Mitglied werden": eigenes Element neben Logo/Nav (nicht Teil der <ul>),
@@ -752,7 +755,10 @@ section { padding-block: clamp(2rem, 5vw, 3.5rem); }
 .fokus-kachel .btn.fokus-skeleton { width: 9rem; }
 
 /* JET-Seite: Abschnitt „Preisträger“ (js/jet.js, aus data/jet.json) */
-#preistraeger { margin: 2rem 0; }
+#preistraeger { margin: 2rem 0 0; padding-bottom: 0; }
+/* Einleitung und die vorgestellten Bewerbungen: Trennlinie darüber, die Einleitung gehört sichtbar zu den Karten darunter */
+#bewerbungen { padding-top: 2rem; border-top: 1px solid var(--linie); margin-top: 2rem; }
+#bewerbungen > .beitrag:first-of-type { border-top: 0; padding-top: 0; margin-top: 1.25rem; }
 #preistraeger .preistraeger__eintrag { margin: 0 0 2rem; }
 #preistraeger h3 { margin-bottom: .25rem; }
 #preistraeger .preistraeger__ort { margin: 0 0 .5rem; color: var(--grau); }
