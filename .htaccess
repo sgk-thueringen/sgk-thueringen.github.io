@@ -32,15 +32,31 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # ---- Zwischenspeicher (Cache) ---------------------------------------------------------------------
-# Alles 600 Sekunden (10 Minuten), wie bei GitHub Pages; Schriften (woff2) ein Jahr.
-# mod_expires setzt dafür "Cache-Control: max-age=..." und "Expires".
+# HTML, JSON und alles ohne eigene Regel: 600 Sekunden (10 Minuten). Bilder ohne Versionsnummer: 3 Tage.
+# Schriften (woff2): ein Jahr. mod_expires setzt dafür "Cache-Control: max-age=..." und "Expires".
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresDefault "access plus 600 seconds"
+<FilesMatch "\.(png|jpe?g|webp|gif|svg|ico)$">
+    ExpiresDefault "access plus 259200 seconds"
+</FilesMatch>
 <FilesMatch "\.woff2$">
     ExpiresDefault "access plus 1 year"
 </FilesMatch>
 </IfModule>
+
+# Dateien mit Versionsnummer (?v=...): ein Jahr, ohne Nachfrage. Gilt nur für CSS, JavaScript, Bilder und
+# Schriften, nicht für HTML und JSON. WICHTIG: Jede Änderung an einer solchen Datei braucht eine neue Nummer.
+<IfModule mod_headers.c>
+<If "%{QUERY_STRING} =~ /(^|&)v=[0-9]+(&|$)/ && %{REQUEST_URI} =~ /\.(css|js|png|jpe?g|webp|gif|svg|ico|woff2)$/">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header unset Expires
+</If>
+</IfModule>
+
+# Kein ETag: Bei komprimierter Auslieferung hängt Apache "-br" bzw. "-gzip" an den ETag, die Nachfrage
+# lieferte dann 200 mit voller Datei. Ohne ETag prüft der Browser über Last-Modified (Antwort 304).
+FileETag None
 
 # ---- Sicherheits-Header -------------------------------------------------------------------------
 # Kein Content-Security-Policy-Header (bewusst).
