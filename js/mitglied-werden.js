@@ -476,7 +476,7 @@
     form.appendChild(textFeld("strasse", "Straße und Hausnummer", { autocomplete: "street-address", maxlength: 120 }));
     form.appendChild(textFeld("plz", "Postleitzahl", { autocomplete: "postal-code", inputmode: "numeric", maxlength: 5 }));
     form.appendChild(textFeld("ort", "Ort", { autocomplete: "address-level2", maxlength: 80 }));
-    form.appendChild(textFeld("email", "E-Mail-Adresse", { type: "email", autocomplete: "email", maxlength: 254, hilfeId: "mw-email-hilfe", hilfe: "An diese Adresse schicken wir die Eingangsbestätigung." }));
+    form.appendChild(textFeld("email", "E-Mail-Adresse", { type: "email", autocomplete: "email", maxlength: 254, hilfeId: "mw-email-hilfe", hilfe: "An diese Adresse schicken wir eine E-Mail zum Bestätigen." }));
     form.appendChild(textFeld("telefon", "Telefon", { type: "tel", autocomplete: "tel", frei: true, maxlength: 40 }));
     form.appendChild(textFeld("kommune_gremium", "Kommune oder Gremium", { frei: true, maxlength: 200, hilfeId: "mw-kommune-hilfe", hilfe: "Zum Beispiel die Gemeinde oder der Landkreis, in dem du kommunalpolitisch aktiv bist." }));
     if (istJunior) {
@@ -715,9 +715,13 @@
       root.appendChild(h("p", null, ["Bitte warte einen Moment und lade die Seite nicht neu."]));
     } else if (r.art === "ok") {
       root.appendChild(h("p", { class: "assistent-progress" }, ["Schritt 6 von 6"]));
-      root.appendChild(h("h2", { class: "frage", id: "mw-schritt-titel", tabindex: "-1" }, ["Dein Antrag ist eingegangen"]));
-      root.appendChild(h("p", null, ["Vielen Dank! Die Bestätigung kommt in Kürze per E-Mail."]));
-      root.appendChild(h("p", null, ["Über die Aufnahme entscheidet der Vorstand. Mandatsreferenz und Einzugstermine teilen wir dir mit der Aufnahmebestätigung mit."]));
+      var meldungLink = kontaktLink();
+      meldungLink.style.whiteSpace = "nowrap";   // Adresse nicht am Bindestrich umbrechen
+      root.appendChild(h("div", { id: "mw-schritt-titel", tabindex: "-1" }, [
+        h("p", null, ["Fast geschafft! Dein Antrag ist angekommen. Wir haben dir eine E-Mail geschickt."]),
+        h("p", null, ["Bitte bestätige darin innerhalb von 7 Tagen deine E-Mail-Adresse. Erst dann geht dein Antrag an den Vorstand."]),
+        h("p", null, ["Nichts angekommen? Schau im Spam-Ordner nach oder schreibe an ", meldungLink, "."])
+      ]));
       if (r.id) root.appendChild(h("p", { class: "feld-hinweis" }, ["Deine Antragsnummer: " + r.id]));
       root.appendChild(h("p", null, [h("a", { class: "btn", href: "/" }, ["Zur Startseite"])]));
     } else {
