@@ -105,6 +105,11 @@
           fuelle(amtGrid, amt);
           amtBox.hidden = false;
         }
+
+        // Die Karten (und ihre ids) entstehen erst jetzt, der Browser hat die
+        // Sprungmarke beim Laden also nicht gefunden: einmalig nachholen.
+        var ziel = location.hash && document.getElementById(location.hash.slice(1));
+        if (ziel) ziel.scrollIntoView();
       })
       .catch(function () {
         // Fallback: statischer Hinweis bleibt bestehen (siehe HTML)
@@ -231,7 +236,7 @@
     // Verstecken/Zeigen des Tabs darf diesen Wunsch nicht veraendern, sonst
     // wuerde z. B. ein Tab-Wechsel wie ein Nutzer-Pause-Klick wirken.
     var nutzerHatPausiert = false;
-    // scrollIntoView() unten loest selbst ein "scroll"-Event aus — ohne dieses Flag
+    // Das Setzen von scrollLeft unten loest selbst ein "scroll"-Event aus — ohne dieses Flag
     // wuerde der Scroll-Handler jeden automatischen Wechsel sofort als manuelle
     // Interaktion missverstehen und den Timer nach dem ersten Tick wieder anhalten.
     var eigenesScrollen = false;
@@ -243,7 +248,9 @@
     function gehe(schritt) {
       index = (index + schritt + karten.length) % karten.length;
       eigenesScrollen = true;
-      karten[index].scrollIntoView({ inline: "start", block: "nearest" });
+      // Nur den Streifen selbst bewegen, nie die Seite: scrollIntoView() scrollt auch
+      // das Fenster, bis die Kachel sichtbar ist, und zog so den Kopf aus dem Bild.
+      teaser.scrollLeft = karten[index].getBoundingClientRect().left - karten[0].getBoundingClientRect().left;
       // scroll-behavior:smooth (siehe CSS) animiert kurz nach; Flag erst danach
       // wieder loeschen, sonst wird das Ende der eigenen Animation als Nutzer-
       // Scroll gewertet.
@@ -305,7 +312,7 @@
     // NICHT, wie zunaechst vermutet, dass anhalten()/clearInterval() die
     // falsche oder gar keine Timer-ID trifft (das wurde per echtem Klick +
     // Beobachtung >7 s widerlegt, siehe Bericht). Die eigentliche Ursache:
-    // die CSS-scroll-behavior:smooth-Animation von scrollIntoView() haengt am
+    // die CSS-scroll-behavior:smooth-Animation des Streifens haengt am
     // Compositor, der in einem unsichtbaren Tab pausiert — die sichtbare
     // Scroll-Position friert ein, waehrend "index" im Hintergrund pro Tick
     // brav weiterzaehlt. Kehrt der Nutzer zurueck, zielt der naechste Klick

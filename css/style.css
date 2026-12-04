@@ -473,6 +473,24 @@ section { padding-block: clamp(2rem, 5vw, 3.5rem); }
 @media (min-width: 51rem) {                                   /* ab hier passt die Navigation in eine Zeile */
   [data-include="header"] { min-height: 127px; }               /* gemessen 127px (816–1600px, 28.11.2026) */
 }
+/* ---- Angepinnter Kopf -------------------------------------------------
+   Klebt am Platzhalter (nicht an .masthead, dessen Elternblock nur so hoch ist wie er selbst).
+   :has(> .masthead) gilt erst für den eingefügten Kopf, nicht für die lange Linkliste ohne JavaScript.
+   Unter 500px Fensterhöhe (Handy quer, starker Zoom) bleibt der Kopf nicht stehen, er nähme sonst
+   ein Viertel bis über die Hälfte der Höhe. scroll-padding-top = Kopfhöhe (Werte wie oben) + 8px. */
+@media (min-height: 31.25rem) {
+  [data-include="header"]:has(> .masthead) { position: sticky; top: 0; z-index: 50; background: var(--weiss); }
+  html:has([data-include="header"] > .masthead) { scroll-padding-top: 152px; }
+  /* Fokus im Kopf selbst darf die Seite nicht verschieben (hebt scroll-padding-top auf) */
+  [data-include="header"] :focus { scroll-margin-top: -12rem; }
+}
+@media (min-height: 31.25rem) and (min-width: 48.0625rem) { html:has([data-include="header"] > .masthead) { scroll-padding-top: 181px; } }
+@media (min-height: 31.25rem) and (min-width: 51rem) { html:has([data-include="header"] > .masthead) { scroll-padding-top: 135px; } }
+/* Offenes Mobilmenü: höchstens fensterhoch und in sich scrollbar, damit alle Einträge erreichbar bleiben */
+@media (min-height: 31.25rem) and (max-width: 48rem) {
+  [data-include="header"]:has(#navToggle[aria-expanded="true"]){ max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
+}
+
 /* Der Fuß sitzt am Seitenende — sein Nachladen verschiebt nichts darunter und
    trägt daher NICHTS zum CLS bei. Die Reservierung dient nur dazu, ein kurzes
    Aufblitzen am Seitenfuß zu vermeiden. 174px = kleinste gerenderte Fußhöhe
