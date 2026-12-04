@@ -60,11 +60,15 @@
   // Wortlaut der Erklärung neben dem Pflicht-Häkchen auf Schritt 5, aus dem Papierantrag (nicht ändern).
   var GRUNDSAETZE_TEXT = "Ich fühle mich den sozialdemokratischen Grundsätzen in der Kommunalpolitik verbunden und beantrage die Aufnahme in die SGK Thüringen.";
 
+  // Wortlaut des freiwilligen Häkchens zur Mitgliedschaft im KBWT auf Schritt 5 (vom Auftraggeber vorgegeben,
+  // nicht ändern). Die Weitergabe macht das Backend (Feld kbwt_antrag).
+  var KBWT_TEXT = "Ich beantrage gleichzeitig die Mitgliedschaft im Kommunalen Bildungswerk Thüringen e.V. (KBWT). Die Mitgliedschaft im KBWT ist kostenlos. Ich bin damit einverstanden, dass meine Kontaktdaten (Name, Anschrift, E-Mail, Telefon) zu diesem Zweck an das KBWT (info" + "@" + "kbwt.de) übermittelt werden. Bankdaten werden nicht weitergegeben.";
+
   // Backend-Feldname → Schritt, auf dem das Feld steht (für Fehlermeldungen vom Server).
   var SCHRITT_VON_FELD = {
     kategorie: 1, funktion_detail: 3, beitrag_gewaehlt: 2, anrede: 3, titel: 3, volljaehrig: 3,
     vorname: 3, nachname: 3, strasse: 3, plz: 3, ort: 3, email: 3, telefon: 3, geburtsdatum: 3, kommune_gremium: 3,
-    kontoinhaber: 4, iban: 4, sepa_zustimmung: 4, sepa_text_version: 4, pflichterklaerung: 5
+    kontoinhaber: 4, iban: 4, sepa_zustimmung: 4, sepa_text_version: 4, pflichterklaerung: 5, kbwt_antrag: 5
   };
 
   var root = document.getElementById("assistent");
@@ -104,7 +108,7 @@
         anrede: "", titel: "", beitrag_gewaehlt: "", vorname: "", nachname: "", strasse: "", plz: "", ort: "", email: "", telefon: "",
         kommune_gremium: "", geburtsdatum: "", volljaehrig: false,
         kontoinhaber: "", iban: "", sepa_zustimmung: false,
-        pflichterklaerung: false, einladungen_email: false, hp: ""
+        pflichterklaerung: false, einladungen_email: false, kbwt_antrag: false, hp: ""
       },
       fehler: {}, senden: false, ergebnis: null,
       startT: Date.now()       // Zeitfeld t: Formularstart (Millisekunden, das Backend erkennt ms und s)
@@ -588,6 +592,8 @@
     ]));
     form.appendChild(haken("einladungen_email", ["Ich bin einverstanden, Einladungen zu Veranstaltungen per E-Mail zu erhalten."]));
     form.appendChild(h("p", { class: "feld-hinweis" }, ["Dieses Häkchen ist freiwillig."]));
+    form.appendChild(haken("kbwt_antrag", [KBWT_TEXT]));
+    form.appendChild(h("p", { class: "feld-hinweis" }, ["Dieses Häkchen ist freiwillig."]));
 
     form.appendChild(h("div", { class: "hinweis" }, [
       h("p", null, ["Über die Aufnahme entscheidet der Vorstand (§ 3 Abs. 2 Satzung). Die Mitgliedschaft entsteht erst mit diesem Beschluss."])
@@ -631,6 +637,7 @@
       sepa_zustimmung: d.sepa_zustimmung === true,
       pflichterklaerung: d.pflichterklaerung === true,
       einladungen_email: d.einladungen_email === true,
+      kbwt_antrag: d.kbwt_antrag === true,
       sepa_text_version: SEPA_TEXT_VERSION,
       hp: d.hp,
       t: state.startT
@@ -675,9 +682,10 @@
   function verarbeiteAntwort(status, body) {
     if (body && body.ok === true) {
       var id = body.id;
+      var kbwt = state.d.kbwt_antrag === true;
       state = neuerZustand();                       // alle Eingaben löschen
       state.schritt = 6;
-      state.ergebnis = { art: "ok", id: (typeof id === "number" && id > 0) ? id : null };
+      state.ergebnis = { art: "ok", id: (typeof id === "number" && id > 0) ? id : null, kbwt: kbwt };
       render();
       return;
     }
@@ -720,6 +728,7 @@
       root.appendChild(h("div", { id: "mw-schritt-titel", tabindex: "-1" }, [
         h("p", null, ["Fast geschafft! Dein Antrag ist angekommen. Wir haben dir eine E-Mail geschickt."]),
         h("p", null, ["Bitte bestätige darin innerhalb von 7 Tagen deine E-Mail-Adresse. Erst dann geht dein Antrag an den Vorstand."]),
+        r.kbwt ? h("p", { class: "ergebnis-kbwt" }, ["Du hast auch die kostenlose Mitgliedschaft im KBWT beantragt; deine Kontaktdaten übermitteln wir dorthin, sobald du deine E-Mail-Adresse bestätigt hast."]) : null,
         h("p", null, ["Nichts angekommen? Schau im Spam-Ordner nach oder schreibe an ", meldungLink, "."])
       ]));
       if (r.id) root.appendChild(h("p", { class: "feld-hinweis" }, ["Deine Antragsnummer: " + r.id]));
