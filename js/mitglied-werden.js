@@ -238,6 +238,21 @@
     ]);
   }
 
+  // Beschriftung des KBWT-Häkchens: KBWT_TEXT bleibt EIN Wortlaut; hier werden nur zwei Wendungen in <strong> gesetzt (Text unverändert).
+  var KBWT_FETT = ["Kommunalen Bildungswerk Thüringen e.V. (KBWT)", "kostenlos"];
+  function kbwtInhalt() {
+    var kids = [], rest = KBWT_TEXT;
+    KBWT_FETT.forEach(function (w) {
+      var i = rest.indexOf(w);
+      if (i < 0) return;
+      if (i > 0) kids.push(rest.slice(0, i));
+      kids.push(h("strong", null, [w]));
+      rest = rest.slice(i + w.length);
+    });
+    if (rest) kids.push(rest);
+    return kids;
+  }
+
   function haken(name, inhalt, o) {
     o = o || {};
     var id = "mw-" + name;
@@ -592,8 +607,15 @@
     ]));
     form.appendChild(haken("einladungen_email", ["Ich bin einverstanden, Einladungen zu Veranstaltungen per E-Mail zu erhalten."]));
     form.appendChild(h("p", { class: "feld-hinweis" }, ["Dieses Häkchen ist freiwillig."]));
-    form.appendChild(haken("kbwt_antrag", [KBWT_TEXT]));
-    form.appendChild(h("p", { class: "feld-hinweis" }, ["Dieses Häkchen ist freiwillig."]));
+    // Eigener, hervorgehobener Block (nur Optik und Rahmen; Feld, Wortlaut und Logik unverändert).
+    form.appendChild(h("div", { class: "kbwt-block", role: "group", "aria-labelledby": "mw-kbwt-titel" }, [
+      h("div", { class: "kbwt-kopf" }, [
+        h("p", { class: "kbwt-titel", id: "mw-kbwt-titel" }, ["Mit dem Antrag auch ins Bildungswerk"]),
+        h("span", { class: "kbwt-pille" }, ["kostenlos"])
+      ]),
+      haken("kbwt_antrag", kbwtInhalt()),
+      h("p", { class: "feld-hinweis" }, ["Dieses Häkchen ist freiwillig."])
+    ]));
 
     form.appendChild(h("div", { class: "hinweis" }, [
       h("p", null, ["Über die Aufnahme entscheidet der Vorstand (§ 3 Abs. 2 Satzung). Die Mitgliedschaft entsteht erst mit diesem Beschluss."])

@@ -191,3 +191,18 @@
 .weg-karte__aktion .btn[hidden] { display: none; }
 /* Platz für die per mailto.js eingesetzte Adresse reservieren (kein Layout-Shift beim Einblenden) */
 .weg-karte a.mail-obf[hidden] { display: inline-block; visibility: hidden; width: 22ch; height: 1em; vertical-align: baseline; }
+
+/* KBWT-Block auf Schritt 5 (nur Optik): eigene Fläche mit rotem Balken, Kopfzeile mit Pille, großes Kästchen mit rotem Rahmen. */
+.kbwt-block { margin: 30px 0 1.5rem; padding: 1rem 1.1rem; background: #f4f6f9; border: 1px solid #d9dee5; border-left: 4px solid var(--rot); border-radius: 0; }
+.kbwt-block + .hinweis { margin-top: 1.5rem; }
+.kbwt-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin: 0 0 .9rem; }
+.kbwt-titel { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.kbwt-pille { font-size: 12px; line-height: 1; font-weight: 600; color: var(--rot); background: #fff; border: 1px solid var(--rot); border-radius: 999px; padding: .3rem .6rem; }
+.kbwt-block .feld-check { grid-template-columns: 30px minmax(0, 1fr); gap: .15rem .85rem; margin-bottom: .5rem; }
+.kbwt-block .feld-check label { min-width: 0; cursor: pointer; }
+.kbwt-block .feld-check input[type="checkbox"] { -webkit-appearance: none; appearance: none; position: relative; width: 30px; height: 30px; margin: 0; background: #fff; border: 2px solid var(--rot); border-radius: 0; cursor: pointer; }
+.kbwt-block .feld-check input[type="checkbox"]:checked { background: var(--rot); }
+.kbwt-block .feld-check input[type="checkbox"]:checked::before { content: ""; position: absolute; inset: 0; background: #fff; clip-path: polygon(20% 52%, 30% 42%, 43% 55%, 72% 25%, 82% 35%, 43% 75%); }
+.kbwt-block .feld-check input[type="checkbox"]:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.kbwt-block .feld-hinweis { margin: .25rem 0 0; font-size: .875rem; color: #5b6570; }
+@media (forced-colors: active) { .kbwt-block .feld-check input[type="checkbox"]:checked::before { background: Canvas; } }
